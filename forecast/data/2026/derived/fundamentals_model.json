@@ -10,45 +10,45 @@
   "r2": 0.657,
   "loeo_rmse": 2.291,
   "inputs": {
-    "approval": 32.25,
-    "approval_source": "mean of 8 adults-sample approval poll(s) in the 28 days to 2026-12-01. Gallup interviewed adults, and so does this average; the residual house effect between Gallup and the rest of the adults field is under two points and cannot be re-measured now that Gallup has stopped polling, so it is left in the error bar rather than corrected for (Silver Bulletin poll list, aggregate only)",
-    "approval_n": 8,
+    "approval": 33.0,
+    "approval_source": "mean of 3 adults-sample approval poll(s) in the 14 days to 2026-12-02. Gallup interviewed adults, and so does this average; the residual house effect between Gallup and the rest of the adults field is under two points and cannot be re-measured now that Gallup has stopped polling, so it is left in the error bar rather than corrected for (Silver Bulletin poll list, aggregate only)",
+    "approval_n": 3,
     "income_growth": 0.941,
     "seats_before": 220,
     "income_is_placeholder": false,
-    "income_source": "FRED income_growth_ytd as of 2026-12-01, 10 month(s) of the year in hand",
-    "approval_field": 39.2,
-    "approval_field_n": 10,
+    "income_source": "FRED income_growth_ytd as of 2026-12-02, 10 month(s) of the year in hand",
+    "approval_field": 39.0,
+    "approval_field_n": 11,
     "approval_aggregate": 35.82,
     "approval_aggregate_n": 9,
     "approval_aggregate_low": 33.0,
     "approval_aggregate_high": 38.0,
-    "approval_aggregate_date": "2026-12-01"
+    "approval_aggregate_date": "2026-12-02"
   },
-  "pres_party_two_party_vote": 44.32,
-  "margin_D": 11.37,
-  "margin_D_80_low": 5.5,
-  "margin_D_80_high": 17.24,
+  "pres_party_two_party_vote": 44.42,
+  "margin_D": 11.17,
+  "margin_D_80_low": 5.3,
+  "margin_D_80_high": 17.04,
   "sensitivity": [
     {
-      "approval": 28.2,
-      "margin_D": 12.44
+      "approval": 29.0,
+      "margin_D": 12.24
     },
     {
-      "approval": 30.2,
-      "margin_D": 11.9
+      "approval": 31.0,
+      "margin_D": 11.7
     },
     {
-      "approval": 32.2,
-      "margin_D": 11.37
+      "approval": 33.0,
+      "margin_D": 11.17
     },
     {
-      "approval": 34.2,
-      "margin_D": 10.83
+      "approval": 35.0,
+      "margin_D": 10.63
     },
     {
-      "approval": 36.2,
-      "margin_D": 10.3
+      "approval": 37.0,
+      "margin_D": 10.1
     }
   ]
 }
