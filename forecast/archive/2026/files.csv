@@ -1,6 +1,6 @@
 file,rows,bytes,sha256,description
-timeline.csv,8902,557352,afd7386919f227127e9ea0a0649f9c0b49b8cd43014c75956aa20d156af0937c,"The daily national series drawn on the site's chart, one row per date, line and quantity."
-category_averages.csv,75442,8799530,c63eda3338b82ed353bb501821b63d86a14208fcbb4ef75d372e8ae6e74f79b9,"Every published average: date, line, race and quantity."
-suppressed.csv,76158,19761526,f59777376ced7cfc3f0f43914ae498bb23eae5e29e23b304efab5e009baeff0b,Averages that exist but are withheld (fewer than three forecasts whose terms restrict republication).
-forecasts_by_source.csv,388149,40806873,1371aa8f3d98c3753612fb927440a7099d606d0502c910b6d524164b01ca3e19,Individual forecasts from sources whose terms allow republication by name.
-approval.csv,365,10668,35712ebd243295b526505917a5172eddab655eb2e4a5244733a03e7cb22fdb80,"Daily average of the published presidential approval aggregators (an input, not a forecast)."
+timeline.csv,8913,558057,6367418df0af62028a5c651a361b47586859fa36be0e40e555623b8581d98429,"The daily national series drawn on the site's chart, one row per date, line and quantity."
+category_averages.csv,75546,8811514,cb48cfae223afcc591186bcbbf9f6fd8a6dcddd1bdb1c9d076aeae5698e070e2,"Every published average: date, line, race and quantity."
+suppressed.csv,76668,19894724,873c5c7b94ba0f31e53210b68d50d92e05aae5eb1e0d3e03604294b898eb7ca6,Averages that exist but are withheld (fewer than three forecasts whose terms restrict republication).
+forecasts_by_source.csv,388708,40864110,f813966106571f23cc19740a9b798b47fd622ce8e6c2d6b8d5ffa20e4e70662f,Individual forecasts from sources whose terms allow republication by name.
+approval.csv,366,10697,80d3f930dee5ac2f7bf951eaca243bb469e1a3f002346705b46ce07f6bb09848,"Daily average of the published presidential approval aggregators (an input, not a forecast)."
