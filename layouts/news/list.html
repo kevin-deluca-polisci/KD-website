@@ -109,7 +109,7 @@
         {{ .Content }}
 
         {{/* Everything in data/feed.yaml (scripts/build_data.py merges data-src/news.csv and
-             data-src/media.csv), newest first, grouped by year. The homepage shows the first 8. */}}
+             data-src/media.csv), newest first, grouped by year. The homepage shows the first 10. */}}
         {{ $year := "" }}
         {{ range site.Data.feed }}
             {{ $y := substr .Date 0 4 }}

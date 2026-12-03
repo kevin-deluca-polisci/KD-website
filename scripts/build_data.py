@@ -50,10 +50,12 @@ straight copy of a spreadsheet. It merges two of them, newest first, for the
     data-src/news.csv    Date, Type, Text, Where, URL. Talks, conference
                          presentations, posts, paper milestones: anything that
                          is not already on the Media page. Date is YYYY-MM-DD,
-                         or YYYY-MM when the day doesn't matter.
+                         YYYY-MM when the day doesn't matter, or
+                         YYYY for older items with no month.
     data-src/media.csv   every row with a date, as Type "Media", or "Writing"
                          when the Description credits Kevin as an author
-                         ("By ... DeLuca").
+                         ("By ... DeLuca"). Put "n" in the Feed column to keep
+                         a row on the Media page but out of the feed.
 
 So a media appearance is entered once, on the Media spreadsheet, and shows up
 in the feed by itself. Don't add it to news.csv as well.
@@ -112,12 +114,14 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 
 
 def parse_date(text: str):
-    """(iso, label) from YYYY-MM-DD, YYYY-MM or m/d/yy(yy); None if unreadable.
+    """(iso, label) from YYYY-MM-DD, YYYY-MM, YYYY or m/d/yy(yy); None if unreadable.
 
     The Media spreadsheet uses m/d/yy because that is what a spreadsheet app
     writes; the news sheet uses ISO. Both are accepted so neither has to change.
     """
     t = (text or "").strip()
+    if re.fullmatch(r"\d{4}", t):  # year only: sorts after that year's dated items
+        return f"{t}-00-00", t
     m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", t)
     if m:
         y, mo, d = map(int, m.groups())
@@ -154,6 +158,8 @@ def render_feed() -> tuple[str, int, list[str]]:
     media = SRC / "media.csv"
     if media.exists():
         for r in rows_of(media):
+            if r.get("Feed", "").lower().startswith("n"):
+                continue  # on the Media page, left out of the feed
             d = parse_date(r.get("Date", ""))
             if not d:
                 skipped.append(f"media.csv: {r.get('Title', '')[:60]!r} (no usable date)")

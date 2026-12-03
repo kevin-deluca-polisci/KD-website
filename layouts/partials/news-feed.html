@@ -1,6 +1,6 @@
 {{/* "Recent" feed: the newest items from data/feed.yaml, which scripts/build_data.py merges from
      data-src/news.csv (talks, posts, paper milestones) and data-src/media.csv (media and writing).
-     Called with (dict "n" 8). Links to /news/ for the full list. */}}
+     Called with (dict "n" 10) from the homepage. Links to /news/ for the full list. */}}
 {{- $n := .n | default 8 -}}
 {{- with site.Data.feed }}
 <section class="news" aria-label="Recent news">
