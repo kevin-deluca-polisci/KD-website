@@ -116,6 +116,24 @@
             .profile-bio { width: 100%; }
             nav { gap: 12px 20px; }
         }
+            /* RECENT FEED: a right-hand column on desktop (Kevin, Dec 2026). The page widens to fit it;
+           below 900px the column, and the feed with it, is left out, and the page is the same single
+           800px column it always was. The full list lives on /news/. */
+        main.with-aside { max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 44px; align-items: start; }
+        .news-right { position: sticky; top: 20px; }
+        .news-head { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.08em; color: #666; margin: 0 0 10px; border-bottom: 1px solid #e5e5e5; padding-bottom: 6px; }
+        .news-list { list-style: none; padding: 0; margin: 0; }
+        .news-list li { padding: 8px 0; border-bottom: 1px solid #f0f0f0; line-height: 1.35; font-size: 0.9em; }
+        .news-meta { display: block; font-size: 0.78em; color: #888; margin-bottom: 2px; }
+        .news-type { font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: 0.04em; }
+        .news-text { color: #0066cc; text-decoration: none; }
+        a.news-text:hover { text-decoration: underline; }
+        .news-where { color: #666; font-style: italic; }
+        .news-all { display: inline-block; margin-top: 8px; font-size: 0.85em; color: #0066cc; text-decoration: none; }
+        @media (max-width: 900px) {
+            main.with-aside { display: block; max-width: 800px; }
+            .news-right { display: none; }
+        }
     </style>
     {{ partial "analytics.html" . }}
 </head>
@@ -128,7 +146,8 @@
         </nav>
     </header>
 
-    <main>
+    <main class="with-aside">
+    <div class="main-col">
         <div class="profile-row">
             <div class="profile-side">
                 <img src="/images/profile.png" alt="Kevin DeLuca" style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
@@ -269,6 +288,8 @@
             </div>
         {{ end }}
 
+    </div>
+        <aside class="news-right">{{ partial "news-feed.html" (dict "n" 8) }}</aside>
     </main>
 </body>
 </html>

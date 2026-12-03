@@ -1,0 +1,16 @@
+{{/* "Recent" feed: the newest items from data/feed.yaml, which scripts/build_data.py merges from
+     data-src/news.csv (talks, posts, paper milestones) and data-src/media.csv (media and writing).
+     Called with (dict "n" 8). Links to /news/ for the full list. */}}
+{{- $n := .n | default 8 -}}
+{{- with site.Data.feed }}
+<section class="news" aria-label="Recent news">
+  <h2 class="news-head">Recent</h2>
+  <ul class="news-list">
+  {{- range first $n . }}
+    <li><span class="news-meta"><span class="news-type">{{ .Type }}</span> · {{ .Label }}</span>
+      {{ if .URL }}<a class="news-text" href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>{{ else }}<span class="news-text">{{ .Text }}</span>{{ end }}{{ with .Where }} <span class="news-where">{{ . }}</span>{{ end }}</li>
+  {{- end }}
+  </ul>
+  <a class="news-all" href="/news/">All news &rarr;</a>
+</section>
+{{- end }}
