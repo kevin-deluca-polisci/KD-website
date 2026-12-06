@@ -1,17 +1,17 @@
 {
-  "snapshot_date": "2026-12-05",
-  "days_to_election": -32,
+  "snapshot_date": "2026-12-06",
+  "days_to_election": -33,
   "generic_ballot": {
     "raw": null,
-    "adjusted": -10.7,
+    "adjusted": -6.1,
     "used": "margin_D",
-    "value": -10.7
+    "value": -6.1
   },
   "shrink_lambda": 1.0,
-  "nowcast_tide_D": -10.7,
-  "election_day_tide_D": -10.7,
-  "tide_D_80_low": -15.321,
-  "tide_D_80_high": -6.079,
+  "nowcast_tide_D": -6.1,
+  "election_day_tide_D": -6.1,
+  "tide_D_80_low": -10.721,
+  "tide_D_80_high": -1.479,
   "sigma_source": "calibrated, n=30",
   "calibration": {
     "ok": true,
@@ -52,10 +52,10 @@
     "sigma_total": 5.37,
     "sigma_national": 3.606,
     "sigma_state": 3.98,
-    "expected_D_seats_up": 7.24,
+    "expected_D_seats_up": 9.68,
     "D_seats_up_80pct": [
-      4,
-      10
+      7,
+      12
     ],
     "baseline_slope": 0.823,
     "baseline_slope_source": "senate-calibrated on 30 state-year(s) [2024], with_incumbency",
@@ -64,223 +64,223 @@
     "n_race_polled": 0,
     "races": {
       "AK": {
-        "expected_margin_D": -27.02,
+        "expected_margin_D": -22.42,
         "pvi": -6.45,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "AL": {
-        "expected_margin_D": -35.08,
+        "expected_margin_D": -30.48,
         "pvi": -14.81,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "AR": {
-        "expected_margin_D": -41.6,
+        "expected_margin_D": -37.0,
         "pvi": -15.31,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "CO": {
-        "expected_margin_D": 4.83,
+        "expected_margin_D": 9.43,
         "pvi": 5.97,
-        "win_prob_D": 0.8156,
+        "win_prob_D": 0.9604,
         "basis": "national"
       },
       "DE": {
-        "expected_margin_D": 8.18,
+        "expected_margin_D": 12.78,
         "pvi": 8.01,
-        "win_prob_D": 0.9363,
+        "win_prob_D": 0.9914,
         "basis": "national"
       },
       "FL": {
-        "expected_margin_D": -25.27,
+        "expected_margin_D": -20.67,
         "pvi": -5.39,
-        "win_prob_D": 0.0,
-        "basis": "national"
-      },
-      "GA": {
-        "expected_margin_D": -6.32,
-        "pvi": -0.8,
-        "win_prob_D": 0.1197,
-        "basis": "national"
-      },
-      "IA": {
-        "expected_margin_D": -20.72,
-        "pvi": -6.09,
         "win_prob_D": 0.0001,
         "basis": "national"
       },
+      "GA": {
+        "expected_margin_D": -1.72,
+        "pvi": -0.8,
+        "win_prob_D": 0.3746,
+        "basis": "national"
+      },
+      "IA": {
+        "expected_margin_D": -16.12,
+        "pvi": -6.09,
+        "win_prob_D": 0.0013,
+        "basis": "national"
+      },
       "ID": {
-        "expected_margin_D": -46.09,
+        "expected_margin_D": -41.49,
         "pvi": -18.04,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "IL": {
-        "expected_margin_D": -0.26,
+        "expected_margin_D": 4.34,
         "pvi": 6.34,
-        "win_prob_D": 0.4804,
+        "win_prob_D": 0.7903,
         "basis": "national"
       },
       "KS": {
-        "expected_margin_D": -29.62,
+        "expected_margin_D": -25.02,
         "pvi": -8.03,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "KY": {
-        "expected_margin_D": -35.29,
+        "expected_margin_D": -30.69,
         "pvi": -14.94,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "LA": {
-        "expected_margin_D": -34.09,
+        "expected_margin_D": -29.49,
         "pvi": -10.75,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "MA": {
-        "expected_margin_D": 18.03,
+        "expected_margin_D": 22.63,
         "pvi": 13.99,
-        "win_prob_D": 0.9996,
+        "win_prob_D": 1.0,
         "basis": "national"
       },
       "ME": {
-        "expected_margin_D": -10.11,
+        "expected_margin_D": -5.51,
         "pvi": 3.82,
-        "win_prob_D": 0.0298,
+        "win_prob_D": 0.1523,
         "basis": "national"
       },
       "MI": {
-        "expected_margin_D": -11.01,
+        "expected_margin_D": -6.41,
         "pvi": -0.19,
-        "win_prob_D": 0.0201,
+        "win_prob_D": 0.1162,
         "basis": "national"
       },
       "MN": {
-        "expected_margin_D": -6.54,
+        "expected_margin_D": -1.94,
         "pvi": 2.53,
-        "win_prob_D": 0.1118,
+        "win_prob_D": 0.3593,
         "basis": "national"
       },
       "MS": {
-        "expected_margin_D": -34.14,
+        "expected_margin_D": -29.54,
         "pvi": -10.78,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "MT": {
-        "expected_margin_D": -26.86,
+        "expected_margin_D": -22.26,
         "pvi": -9.82,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "NC": {
-        "expected_margin_D": -13.0,
+        "expected_margin_D": -8.4,
         "pvi": -1.4,
-        "win_prob_D": 0.0077,
+        "win_prob_D": 0.0588,
         "basis": "national"
       },
       "NE": {
-        "expected_margin_D": -33.3,
+        "expected_margin_D": -28.7,
         "pvi": -10.27,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "NH": {
-        "expected_margin_D": -7.42,
+        "expected_margin_D": -2.82,
         "pvi": 1.99,
-        "win_prob_D": 0.0834,
+        "win_prob_D": 0.2995,
         "basis": "national"
       },
       "NJ": {
-        "expected_margin_D": 2.03,
+        "expected_margin_D": 6.63,
         "pvi": 4.27,
-        "win_prob_D": 0.6472,
+        "win_prob_D": 0.8915,
         "basis": "national"
       },
       "NM": {
-        "expected_margin_D": 1.06,
+        "expected_margin_D": 5.66,
         "pvi": 3.68,
-        "win_prob_D": 0.578,
+        "win_prob_D": 0.8539,
         "basis": "national"
       },
       "OH": {
-        "expected_margin_D": -25.07,
+        "expected_margin_D": -20.47,
         "pvi": -5.27,
-        "win_prob_D": 0.0,
+        "win_prob_D": 0.0001,
         "basis": "national"
       },
       "OK": {
-        "expected_margin_D": -39.24,
+        "expected_margin_D": -34.64,
         "pvi": -17.34,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "OR": {
-        "expected_margin_D": 7.59,
+        "expected_margin_D": 12.19,
         "pvi": 7.65,
-        "win_prob_D": 0.9213,
+        "win_prob_D": 0.9884,
         "basis": "national"
       },
       "RI": {
-        "expected_margin_D": 8.1,
+        "expected_margin_D": 12.7,
         "pvi": 7.96,
-        "win_prob_D": 0.9343,
+        "win_prob_D": 0.991,
         "basis": "national"
       },
       "SC": {
-        "expected_margin_D": -30.03,
+        "expected_margin_D": -25.43,
         "pvi": -8.28,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "SD": {
-        "expected_margin_D": -40.38,
+        "expected_margin_D": -35.78,
         "pvi": -14.57,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "TN": {
-        "expected_margin_D": -39.87,
+        "expected_margin_D": -35.27,
         "pvi": -14.26,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "TX": {
-        "expected_margin_D": -20.44,
+        "expected_margin_D": -15.84,
         "pvi": -5.92,
-        "win_prob_D": 0.0001,
+        "win_prob_D": 0.0016,
         "basis": "national"
       },
       "VA": {
-        "expected_margin_D": 0.74,
+        "expected_margin_D": 5.34,
         "pvi": 3.49,
-        "win_prob_D": 0.5551,
+        "win_prob_D": 0.8402,
         "basis": "national"
       },
       "WV": {
-        "expected_margin_D": -50.9,
+        "expected_margin_D": -46.3,
         "pvi": -20.96,
         "win_prob_D": 0.0,
         "basis": "national"
       },
       "WY": {
-        "expected_margin_D": -48.94,
+        "expected_margin_D": -44.34,
         "pvi": -23.23,
         "win_prob_D": 0.0,
         "basis": "national"
       }
     },
     "holdover_D_assumed": 34,
-    "prob_D_50_plus": 0.0,
+    "prob_D_50_plus": 0.0008,
     "prob_D_51_plus": 0.0,
     "prob_D_50_plus_sensitivity": {
       "33": 0.0,
-      "34": 0.0,
-      "35": 0.0003
+      "34": 0.0008,
+      "35": 0.0106
     },
     "NOTE_holdover": "prob_D_50_plus depends on holdover_D, which is an ASSUMPTION passed in, not something derived from the archive. 50+ is stated rather than 'majority' because control at 50 turns on the vice-presidency."
   },
