@@ -48,14 +48,14 @@
     "SEED": 20261103
   },
   "senate": {
-    "n_races": 35,
+    "n_races": 39,
     "sigma_total": 5.37,
     "sigma_national": 3.606,
     "sigma_state": 3.98,
-    "expected_D_seats_up": 9.68,
+    "expected_D_seats_up": 9.99,
     "D_seats_up_80pct": [
       7,
-      12
+      13
     ],
     "baseline_slope": 0.823,
     "baseline_slope_source": "senate-calibrated on 30 state-year(s) [2024], with_incumbency",
@@ -79,6 +79,12 @@
         "expected_margin_D": -37.0,
         "pvi": -15.31,
         "win_prob_D": 0.0,
+        "basis": "national"
+      },
+      "AZ": {
+        "expected_margin_D": -9.49,
+        "pvi": -2.06,
+        "win_prob_D": 0.0386,
         "basis": "national"
       },
       "CO": {
@@ -207,6 +213,12 @@
         "win_prob_D": 0.8539,
         "basis": "national"
       },
+      "NV": {
+        "expected_margin_D": -7.55,
+        "pvi": -0.88,
+        "win_prob_D": 0.0799,
+        "basis": "national"
+      },
       "OH": {
         "expected_margin_D": -20.47,
         "pvi": -5.27,
@@ -223,6 +235,12 @@
         "expected_margin_D": 12.19,
         "pvi": 7.65,
         "win_prob_D": 0.9884,
+        "basis": "national"
+      },
+      "PA": {
+        "expected_margin_D": -6.92,
+        "pvi": -0.5,
+        "win_prob_D": 0.0987,
         "basis": "national"
       },
       "RI": {
@@ -261,6 +279,12 @@
         "win_prob_D": 0.8402,
         "basis": "national"
       },
+      "WI": {
+        "expected_margin_D": -6.51,
+        "pvi": -0.25,
+        "win_prob_D": 0.1126,
+        "basis": "national"
+      },
       "WV": {
         "expected_margin_D": -46.3,
         "pvi": -20.96,
@@ -275,12 +299,12 @@
       }
     },
     "holdover_D_assumed": 34,
-    "prob_D_50_plus": 0.0008,
-    "prob_D_51_plus": 0.0,
+    "prob_D_50_plus": 0.0261,
+    "prob_D_51_plus": 0.0127,
     "prob_D_50_plus_sensitivity": {
-      "33": 0.0,
-      "34": 0.0008,
-      "35": 0.0106
+      "33": 0.0127,
+      "34": 0.0261,
+      "35": 0.0517
     },
     "NOTE_holdover": "prob_D_50_plus depends on holdover_D, which is an ASSUMPTION passed in, not something derived from the archive. 50+ is stated rather than 'majority' because control at 50 turns on the vice-presidency."
   },
