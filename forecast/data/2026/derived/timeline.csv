@@ -1872,6 +1872,8 @@ snapshot_date,series,panel,unit,value,low,high,band_kind,n_sources,label
 2026-12-06,academic,house_prob,prob,0.4597,0.1075,0.9856,spread,6,Academic
 2026-12-08,polling,house_prob,prob,0.7161,0.0046,0.8814,spread,6,Polling
 2026-12-08,academic,house_prob,prob,0.4593,0.1075,0.9853,spread,6,Academic
+2026-12-09,polling,house_prob,prob,0.7778,0.3749,0.8814,spread,6,Polling
+2026-12-09,academic,house_prob,prob,0.6125,0.3139,0.9856,spread,6,Academic
 2025-01-20,polling,house_seats,seats,216.732,196.31,224.53,spread,5,Polling
 2025-01-20,academic,house_seats,seats,225.4967,206.26,247.5,spread,6,Academic
 2025-01-21,polling,house_seats,seats,216.732,196.31,224.53,spread,5,Polling
@@ -3688,6 +3690,8 @@ snapshot_date,series,panel,unit,value,low,high,band_kind,n_sources,label
 2026-12-06,academic,house_seats,seats,221.475,200.24,266.56,spread,6,Academic
 2026-12-08,polling,house_seats,seats,224.6383,181.77,234.76,spread,6,Polling
 2026-12-08,academic,house_seats,seats,221.5,200.24,266.82,spread,6,Academic
+2026-12-09,polling,house_seats,seats,229.9533,213.66,234.76,spread,6,Polling
+2026-12-09,academic,house_seats,seats,228.185,207.8,266.66,spread,6,Academic
 2025-01-20,polling,margin,pct,2.333,-4.6,6.598,spread,6,Polling
 2025-01-20,academic,margin,pct,4.0183,-1.68,10.2,spread,6,Academic
 2025-01-21,polling,margin,pct,2.333,-4.6,6.598,spread,6,Polling
@@ -5365,6 +5369,9 @@ snapshot_date,series,panel,unit,value,low,high,band_kind,n_sources,label
 2026-12-08,polling,margin,pct,8.54,7.9,8.8,spread,5,Polling
 2026-12-08,market,margin,pct,13.8894,12.934,14.8448,spread,2,Markets
 2026-12-08,academic,margin,pct,4.7667,-0.89,15.9,spread,6,Academic
+2026-12-09,polling,margin,pct,8.54,7.9,8.8,spread,5,Polling
+2026-12-09,market,margin,pct,13.8885,12.934,14.843,spread,2,Markets
+2026-12-09,academic,margin,pct,6.645,1.26,15.87,spread,6,Academic
 2025-01-20,polling,senate_prob,prob,0.0944,0.0075,0.1426,spread,5,Polling
 2025-01-20,academic,senate_prob,prob,0.1964,0.0264,0.474,spread,6,Academic
 2025-01-21,polling,senate_prob,prob,0.0944,0.0075,0.1426,spread,5,Polling
@@ -7238,6 +7245,8 @@ snapshot_date,series,panel,unit,value,low,high,band_kind,n_sources,label
 2026-12-06,academic,senate_prob,prob,0.211,0.0044,0.8269,spread,6,Academic
 2026-12-08,polling,senate_prob,prob,0.8971,0.7265,0.9353,spread,6,Polling
 2026-12-08,academic,senate_prob,prob,0.5586,0.1936,0.994,spread,6,Academic
+2026-12-09,polling,senate_prob,prob,0.9189,0.8572,0.9353,spread,6,Polling
+2026-12-09,academic,senate_prob,prob,0.7069,0.4245,0.9941,spread,6,Academic
 2025-01-20,polling,senate_seats,seats,47.158,44.38,48.19,spread,5,Polling
 2025-01-20,academic,senate_seats,seats,48.2617,45.77,50.94,spread,6,Academic
 2025-01-21,polling,senate_seats,seats,47.158,44.38,48.19,spread,5,Polling
@@ -8956,3 +8965,5 @@ snapshot_date,series,panel,unit,value,low,high,band_kind,n_sources,label
 2026-12-06,academic,senate_seats,seats,48.7433,46.26,53.94,spread,6,Academic
 2026-12-08,polling,senate_seats,seats,55.695,52.56,56.38,spread,6,Polling
 2026-12-08,academic,senate_seats,seats,51.2283,47.57,57.9,spread,6,Academic
+2026-12-09,polling,senate_seats,seats,56.1267,55.15,56.38,spread,6,Polling
+2026-12-09,academic,senate_seats,seats,52.4283,49.02,57.87,spread,6,Academic
