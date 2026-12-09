@@ -18,6 +18,11 @@ figure_caption: ""
 # Coverage and explainers for THIS paper. Each entry: title, outlet, url, and
 # optionally date and note. Renders as its own section under the abstract.
 media:
+  - title: "Inside AI’s election news diet"
+    outlet: "Free Systems (Substack)"
+    url: "https://freesystems.substack.com/p/inside-ais-election-news-diet"
+    date: "November 12, 2026"
+    note: "By Sho Miyazaki and Dan Thompson"
   - title: "8 Things to Know About Election Disinformation in the Age of AI"
     outlet: "AARP"
     url: "https://www.aarp.org/government-elections/ai-election-disinformation/"
