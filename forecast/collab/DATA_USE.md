@@ -1,7 +1,7 @@
-# Data use: Version 0.1 (pre-release)
+# Data use: Version 1.0
 
-This folder is an early, private version of the U.S. Election Forecast
-Archive, shared with a few researchers. It is not for wider release.
+This folder is a private version of the U.S. Election Forecast Archive,
+shared with a few researchers. It is not for wider release.
 
 It includes individual forecasts from forecasters who have not yet given
 permission for public release, and the raw files those forecasts were read
@@ -19,7 +19,7 @@ from. By using these files you agree to:
 5. Cite the archive in any work that uses it (see README.md), and the
    original forecasters when you use their numbers.
 
-Files may change between copies while the data are still being collected and
-checked. The build date is in `version.txt`.
+This version covers data through Election Day, November 3, 2026. The build
+date is in `version.txt`.
 
 Questions: Kevin DeLuca, Department of Political Science, Yale University.

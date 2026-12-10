@@ -1,15 +1,15 @@
 # U.S. Election Forecast Archive: 2026 Midterm Elections
 
-**Version 0.1 (pre-release, for collaborators only).** Please read
-`DATA_USE.md` first.
+**Version 1.0 (for collaborators only).** Please read `DATA_USE.md` first.
 
 Daily forecasts of the 2026 U.S. House and Senate elections from polling
 averages, prediction markets, professional forecasters and published academic
 models, collected by Kevin DeLuca (Yale University).
 
-This is an early, private version shared with a few researchers. It is still
-being collected and checked, and files may change between copies. After the
-election we plan to release a complete, documented version with a DOI (on
+This is a private version shared with a few researchers. It covers the whole
+2026 cycle through Election Day: collection ended with the last capture on
+November 3, 2026, before polls closed, and nothing dated after that day is
+included. We plan to release a public, documented version with a DOI (on
 Dataverse), with as many forecasters' series as they allow us to publish.
 
 A public subset is at
@@ -95,4 +95,4 @@ Column definitions are the same as in the public README. The additions:
 For this version:
 
 > DeLuca, Kevin. 2026. "U.S. Election Forecast Archive: 2026 Midterm
-> Elections." Version 0.1 (pre-release), [build date from `version.txt`].
+> Elections." Version 1.0, [build date from `version.txt`].
