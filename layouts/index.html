@@ -110,12 +110,12 @@
         .profile-side { flex-shrink: 0; width: 250px; }
         .profile-bio { flex: 1; min-width: 0; }
         .profile-bio h1 { margin-bottom: 4px; line-height: 1.2; }
-        .profile-email { margin: 0 0 14px; font-size: 0.95em; }
+        .profile-email { margin: 0 0 6px; font-size: 0.95em; }
         .profile-email a { color: #0066cc; text-decoration: none; }
         .profile-email a:hover { text-decoration: underline; }
-        /* short affiliation lines under the photo, from `affiliations` in content/_index.md */
-        .affils { list-style: none; padding: 0; margin: 14px 0 0; font-size: 0.82em; line-height: 1.4; color: #666; }
-        .affils li { margin-bottom: 6px; }
+        /* short affiliation lines under the name and email, from `affiliations` in content/_index.md */
+        .affils { list-style: none; padding: 0; margin: 0 0 16px; font-size: 0.85em; line-height: 1.45; color: #666; }
+        .affils li { margin: 0; }
         @media (max-width: 640px) {
             .profile-row { flex-direction: column; align-items: center; gap: 20px; }
             .profile-side { width: 200px; }
@@ -217,13 +217,13 @@
                     </a>
                     {{ end }}
                 </div>
-                {{ with .Params.affiliations }}
-                <ul class="affils">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-                {{ end }}
             </div>
             <div class="profile-bio">
                 <h1>{{ .Title }}</h1>
                 {{ with site.Params.email }}<p class="profile-email"><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+                {{ with .Params.affiliations }}
+                <ul class="affils">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+                {{ end }}
                 {{ .Content }}
             </div>
         </div>

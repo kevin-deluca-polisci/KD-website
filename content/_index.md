@@ -3,7 +3,7 @@ title: "Kevin DeLuca"
 # Short description for search results and link previews (head-meta.html).
 # Without it they show the first 300 characters of the bio, cut mid-word.
 description: "Kevin DeLuca is an Assistant Professor of Political Science at Yale University who studies American elections, local news and the media, and redistricting."
-# Short affiliation lines shown in small type under the photo (layouts/index.html).
+# Short affiliation lines shown in small type under the name and email (layouts/index.html).
 # The full history is on the CV.
 affiliations:
   - "Resident Fellow, Institution for Social and Policy Studies (ISPS), Yale"
