@@ -5,165 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{ partial "head-meta.html" . }}
     <title>{{ .Title }} - {{ .Site.Title }}</title>
+    {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Title }}" href="{{ .Permalink }}">{{ end }}
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
+            line-height: 1.5;
             color: #333;
             background-color: #fafafa;
         }
-        header {
-            background-color: #fff;
-            border-bottom: 1px solid #eee;
-            padding: 15px 0;
-            margin-bottom: 30px;
-        }
-        nav {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        nav a {
-            text-decoration: none;
-            color: #0066cc;
-            font-weight: 500;
-        }
-        nav a:hover {
-            color: #0052a3;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px 40px;
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            gap: 30px;
-        }
-        h1 {
-            font-size: 1.8em;
-            margin-bottom: 20px;
-            grid-column: 1 / -1;
-        }
-        h2 {
-            font-size: 1.2em;
-            margin: 20px 0 15px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 5px;
-        }
-        .blog-post {
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        .blog-post:last-of-type {
-            border-bottom: none;
-        }
-        .post-title {
-            font-weight: 600;
-            font-size: 1.1em;
-            margin-bottom: 8px;
-        }
-        .post-title a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-        .post-title a:hover {
-            text-decoration: underline;
-        }
-        .post-meta {
-            color: #666;
-            font-size: 0.85em;
-            margin-bottom: 8px;
-        }
-        .post-author {
-            color: #666;
-            font-size: 0.9em;
-            font-style: italic;
-            margin-bottom: 8px;
-        }
-        .post-description {
-            color: #555;
-            font-size: 0.9em;
-            margin: 8px 0 0 0;
-            line-height: 1.4;
-        }
-        .post-image {
-            margin: 10px 0;
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            width: 300px;
-            height: 200px;
-            object-fit: cover;
-            cursor: pointer;
-        }
-        .sidebar {
-            position: sticky;
-            top: 20px;
-            height: fit-content;
-        }
-        .sidebar h3 {
-            font-size: 1em;
-            margin-bottom: 12px;
-            border-bottom: 2px solid #0066cc;
-            padding-bottom: 5px;
-        }
-        .sidebar ul {
-            list-style: none;
-        }
-        .sidebar li {
-            margin-bottom: 8px;
-        }
-        .sidebar a {
-            color: #0066cc;
-            text-decoration: none;
-            font-size: 0.95em;
-        }
-        .sidebar a:hover {
-            text-decoration: underline;
-        }
-        .sidebar a.active {
-            font-weight: 600;
-            color: #0052a3;
-        }
-        a {
-            color: #0066cc;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-            .sidebar {
-                position: static;
-            }
-        }
-        .empty-state {
-            max-width: 720px;
-            margin: 80px auto;
-            padding: 0 24px;
-            text-align: center;
-        }
-        .empty-state h1 {
-            font-size: 2em;
-            margin-bottom: 16px;
-            color: #333;
-        }
-        .empty-content {
-            color: #888;
-            font-size: 1.05em;
-            line-height: 1.6;
-        }
-        .empty-content p {
-            margin: 0;
+        header { background-color: #fff; border-bottom: 1px solid #eee; padding: 15px 0; margin-bottom: 30px; }
+        nav { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; padding: 0 16px; }
+        nav a { text-decoration: none; color: #0066cc; font-weight: 500; }
+        nav a:hover { color: #0052a3; }
+        main { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+        a { color: #0066cc; }
+
+        /* The nameplate: a newspaper masthead between two double rules. */
+        .masthead { text-align: center; border-top: 3px double #333; border-bottom: 3px double #333; padding: 14px 0 10px; margin-bottom: 26px; }
+        .masthead h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.6em; font-weight: 700; letter-spacing: 0.01em; line-height: 1.1; }
+        .masthead .tagline { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: #444; margin-top: 4px; }
+        .masthead .ears { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 6px; border-top: 1px solid #ccc; font-size: 0.72em; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+        .masthead .ears span:last-child { text-align: right; }
+        .masthead .note { font-size: 0.85em; color: #666; margin-top: 8px; }
+
+        .post { padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid #e4e4e4; }
+        .post:last-of-type { border-bottom: none; }
+        .post-date { font-size: 0.75em; letter-spacing: 0.08em; text-transform: uppercase; color: #888; }
+        /* A recurring column (front matter `column:`) gets a small label. */
+        .column-label { display: inline-block; background: #222; color: #fff; padding: 0 6px; margin-right: 4px; border-radius: 2px; letter-spacing: 0.06em; }
+        .post h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.35em; line-height: 1.25; margin: 2px 0 4px; }
+        .post h2 a { color: #222; text-decoration: none; }
+        .post h2 a:hover { color: #0066cc; text-decoration: underline; }
+        .post-paper { font-size: 0.88em; color: #666; margin-bottom: 6px; }
+        /* Posts are short (a line, a quote, a link), so the blog page shows
+           each one in full, Election Law Blog style. */
+        .post-body { color: #333; font-size: 0.98em; line-height: 1.6; }
+        .post-body p { margin-bottom: 10px; }
+        .post-body blockquote { border-left: 3px solid #ccc; padding-left: 14px; margin: 10px 0; color: #555; }
+        .post-body ul { margin: 6px 0 10px 20px; }
+        .post-body li { margin-bottom: 6px; }
+        .empty { text-align: center; color: #888; }
+        .rss { text-align: center; font-size: 0.8em; color: #888; margin-top: 24px; }
+        .rss a { color: #888; }
+
+        @media (max-width: 600px) {
+            nav { gap: 14px 20px; }
+            .masthead h1 { font-size: 2.1em; }
+            .masthead .ears { flex-direction: column; align-items: center; gap: 2px; }
+            .masthead .ears span:last-child { text-align: center; }
         }
     </style>
     {{ partial "analytics.html" . }}
@@ -176,70 +66,35 @@
             {{ end }}
         </nav>
     </header>
-    
+
+    {{ $defaultAuthor := .Params.default_author }}
     {{ $posts := where .Site.RegularPages "Section" "blog" }}
     {{ $posts = sort $posts "Date" "desc" }}
-    {{ $currentTag := .Params.tag }}
 
-    {{ if eq (len $posts) 0 }}
-    <div class="empty-state">
-        <h1>{{ .Title }}</h1>
-        <div class="empty-content">
-            {{ .Content }}
+    <main>
+        <div class="masthead">
+            <h1>{{ .Title }}</h1>
+            {{ with .Params.tagline }}<div class="tagline">{{ . }}</div>{{ end }}
+            <div class="ears">
+                <span>{{ with .Params.left_ear }}{{ . }}{{ end }}</span>
+                <span>{{ with .Params.right_ear }}{{ . }}{{ end }}</span>
+            </div>
         </div>
-    </div>
-    {{ else }}
-    <div class="container">
-        <h1>{{ .Title }}</h1>
 
-        <aside class="sidebar">
-            <h3>Topics</h3>
-            <ul>
-                {{ $allTags := slice }}
-                {{ range $posts }}
-                    {{ range .Params.tags }}
-                        {{ if not (in $allTags .) }}
-                            {{ $allTags = $allTags | append . }}
-                        {{ end }}
-                    {{ end }}
-                {{ end }}
+        {{ if eq (len $posts) 0 }}
+        <div class="empty">{{ .Content }}</div>
+        {{ else }}
+        {{ range $posts }}
+        <article class="post">
+            {{ $by := .Params.author | default $defaultAuthor }}
+            <div class="post-date">{{ with .Params.column }}<span class="column-label">{{ . }}</span> {{ end }}{{ .Date.Format "January 2, 2006" }}{{ with $by }} &middot; By {{ if reflect.IsSlice . }}{{ delimit . ", " " and " }}{{ else }}{{ . }}{{ end }}{{ end }}</div>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <div class="post-body">{{ .Content }}</div>
+        </article>
+        {{ end }}
+        {{ end }}
 
-                {{ range sort $allTags }}
-                <li><a href="/KD-website/blog/?tag={{ . | urlize }}">{{ . }}</a></li>
-                {{ end }}
-            </ul>
-        </aside>
-
-        <main>
-            {{ if $currentTag }}
-                {{ range $posts }}
-                    {{ if in .Params.tags $currentTag }}
-                    <article class="blog-post">
-                    <div class="post-title"><a href="{{ .Permalink }}">{{ .Title }}</a></div>
-                    {{ if .Params.author }}<div class="post-author">by {{ .Params.author }}</div>{{ end }}
-                    <div class="post-meta">{{ .Date.Format "January 2, 2006" }}</div>
-                    {{ if .Params.description }}<p class="post-description">{{ .Params.description }}</p>{{ end }}
-                    {{ if .Params.image }}
-                        <a href="{{ .Permalink }}"><img src="{{ .Params.image }}" alt="{{ .Title }}" class="post-image"></a>
-                        {{ end }}
-                    </article>
-                    {{ end }}
-                {{ end }}
-            {{ else }}
-                {{ range $posts }}
-                <article class="blog-post">
-                    <div class="post-title"><a href="{{ .Permalink }}">{{ .Title }}</a></div>
-                    {{ if .Params.author }}<div class="post-author">by {{ .Params.author }}</div>{{ end }}
-                    <div class="post-meta">{{ .Date.Format "January 2, 2006" }}</div>
-                    {{ if .Params.description }}<p class="post-description">{{ .Params.description }}</p>{{ end }}
-                    {{ if .Params.image }}
-                        <a href="{{ .Permalink }}"><img src="{{ .Params.image }}" alt="{{ .Title }}" class="post-image"></a>
-                        {{ end }}
-                </article>
-                {{ end }}
-            {{ end }}
-        </main>
-    </div>
-    {{ end }}
+        {{ with .OutputFormats.Get "rss" }}<div class="rss"><a href="{{ .RelPermalink }}">RSS feed</a></div>{{ end }}
+    </main>
 </body>
 </html>

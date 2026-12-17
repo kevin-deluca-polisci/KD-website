@@ -118,6 +118,12 @@ title = "Kevin DeLuca"
     url = "/data/"
     weight = 6
 
+  [[menu.main]]
+    identifier = "blog"
+    name = "Blog"
+    url = "/blog/"
+    weight = 7
+
   # MEDIA TRACKER HIDDEN (2026-10-04); see content/media-tracker/_index.md.
   # [[menu.main]]
   #   identifier = "media-tracker"
@@ -125,8 +131,3 @@ title = "Kevin DeLuca"
   #   url = "/media-tracker/"
   #   weight = 7
 
-  [[menu.main]]
-    identifier = "forecast"
-    name = "2026 Forecast Contest"
-    url = "https://kevin-deluca-polisci.github.io/plsc2219-forecasts/gallery.html"
-    weight = 9

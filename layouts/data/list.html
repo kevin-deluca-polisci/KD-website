@@ -44,40 +44,34 @@
         }
         h1 {
             font-size: 1.8em;
-            margin-bottom: 20px;
+            margin-bottom: 8px;
         }
+        /* One compact entry per dataset: a small heading, a line or two of
+           description, the links on one line, and the citation in small type. */
         h2 {
-            font-size: 1.4em;
-            margin: 30px 0 15px;
-            border-bottom: 2px solid #0066cc;
-            padding-bottom: 5px;
-        }
-        h3 {
             font-size: 1.1em;
-            margin: 20px 0 10px;
+            margin: 0 0 4px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e2e2;
         }
+        h1 + h2 { border-top: none; padding-top: 6px; }
         p {
-            margin-bottom: 12px;
-            line-height: 1.6;
+            margin-bottom: 6px;
+            line-height: 1.5;
         }
         blockquote {
-            border-left: 3px solid #0066cc;
-            padding-left: 15px;
-            margin: 15px 0;
-            color: #555;
-            font-style: italic;
+            margin: 4px 0 16px;
+            font-size: 0.82em;
+            color: #777;
+            line-height: 1.45;
         }
+        blockquote p { margin: 0; }
         a {
             color: #0066cc;
             text-decoration: none;
         }
         a:hover {
             text-decoration: underline;
-        }
-        hr {
-            border: none;
-            border-top: 1px solid #ddd;
-            margin: 30px 0;
         }
     </style>
     {{ partial "analytics.html" . }}

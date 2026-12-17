@@ -2,18 +2,25 @@
 
 Daily forecasts of the 2026 U.S. House and Senate elections from polling
 averages, prediction markets, professional forecasters and published academic
-models, collected by Kevin DeLuca (Yale University) for PLSC 2219.
+models, collected by Kevin DeLuca (Yale University) for the 2026 Election
+Forecast Tracker and the PLSC 2219 forecasting course at Yale.
 
-**Version 0.1 (preliminary).** These files are updated every day until the
-election. A final version with a DOI will be released after the election.
+**Version 1.0 (final).** Collection ended on Election Day, November 3, 2026,
+with the last capture before polls closed. The files cover January 20, 2025
+through November 3, 2026, and nothing dated after Election Day is included.
 
-The data are shown on the Election Forecast Tracker:
+These public files include the line averages and every forecast whose terms
+allow republication by name. A fuller version for research use, with each
+forecaster's own series, race ratings, and the raw files the data were read
+from, is available on request (see Contact).
+
+The data were shown on the Election Forecast Tracker, now archived:
 https://kevinmdeluca.com/forecast/
 
 ## How to cite
 
 > DeLuca, Kevin. 2026. "U.S. Election Forecast Archive: 2026 Midterm
-> Elections." Version 0.1. https://github.com/kevin-deluca-polisci/KD-website/tree/main/forecast/archive/2026
+> Elections." Version 1.0. https://github.com/kevin-deluca-polisci/KD-website/tree/main/forecast/archive/2026
 
 Please also cite the original forecasters when you use their numbers.
 
@@ -30,8 +37,8 @@ Please also cite the original forecasters when you use their numbers.
 
 ## Coverage
 
-- Dates: 2025-01-20 to the present, one snapshot per day. Daily collection
-  began in August 2026. Earlier dates come from records of past forecasts
+- Dates: 2025-01-20 to 2026-11-03 (Election Day), one snapshot per day.
+  Daily collection ran from August 2026 to Election Day. Earlier dates come from records of past forecasts
   (market price histories, past versions of Wikipedia pages) or were
   computed afterward; the `provenance` and `n_retrospective` columns say which.
 - Contests: the national House vote, House and Senate control and seat
@@ -46,7 +53,7 @@ Each forecast belongs to one line, based on who made it.
 |---|---|
 | `polling` | National: polling averages from Silver Bulletin, RealClearPolitics, Decision Desk HQ, FiftyPlusOne, VoteHub and Race to the WH (mostly as listed on Wikipedia), plus a simple average of individual generic ballot polls. Senate races: the polling averages listed in each race's Wikipedia article. |
 | `market` | Kalshi, Polymarket, PredictIt. |
-| `professional` | Race to the WH. More forecasters will be added. |
+| `professional` | Race to the WH. Its terms restrict republication by name, so the professional line's averages are held back under the three-forecast rule and appear only in `suppressed.csv`. |
 | `academic` | Bafumi, Erikson and Wlezien (generic ballot); Abramowitz (generic ballot and seats defended); a referendum model (Tufte; Lewis-Beck and Tien); Lockerbie (economic pessimism); Lewis-Beck and Quinlan (political history); Ray Fair's House vote equation. Except for Fair, this archive runs the published models on current data. |
 
 `forecasts_by_source.csv` also includes inputs (`line` = `input`): economic
@@ -119,10 +126,10 @@ Lab, and presidential approval polling from Wikipedia.
 
 ## How the data were collected
 
-Each source is fetched once or twice a day by an automated job. The files
-are saved exactly as received, with a SHA-256 hash recorded in
+Each source was fetched once or twice a day by an automated job. The files
+were saved exactly as received, with a SHA-256 hash recorded in
 `forecast/data/2026/raw_manifest.csv`, and are kept in a private archive.
-Numbers are then read from those saved copies in a separate step, so any
+Numbers were then read from those saved copies in a separate step, so any
 day can be re-read later if a reading error is found.
 
 Sources that publish a web page are read from the page; markets are read
@@ -191,9 +198,12 @@ that produces these files is released under the MIT License
 
 ## Contact
 
-Kevin DeLuca, Department of Political Science, Yale University.
-Corrections are welcome.
+Kevin DeLuca, Department of Political Science, Yale University
+(kevin.deluca@yale.edu). Corrections are welcome. Researchers can request the
+fuller version of the archive described above for research use.
 
 ## Changes
 
+- **1.0** (2026-12): final version. Data end on Election Day, 2026-11-03;
+  snapshots collected after it were removed.
 - **0.1** (2026-09-29): first public version.

@@ -4,130 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{ partial "head-meta.html" . }}
-    <title>{{ .Title }} - {{ .Site.Title }}</title>
+    <title>{{ .Title }} - {{ (.Site.GetPage "/blog").Title }} - {{ .Site.Title }}</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
             color: #333;
             background-color: #fafafa;
         }
-        header {
-            background-color: #fff;
-            border-bottom: 1px solid #eee;
-            padding: 15px 0;
-            margin-bottom: 30px;
-        }
-        nav {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        nav a {
-            text-decoration: none;
-            color: #0066cc;
-            font-weight: 500;
-        }
-        nav a:hover {
-            color: #0052a3;
-        }
-        main {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 20px 40px;
-        }
-        h1 {
-            font-size: 1.8em;
-            margin-bottom: 10px;
-        }
-        h2 {
-            font-size: 1.4em;
-            margin: 30px 0 15px;
-        }
-        h3 {
-            font-size: 1.1em;
-            margin: 20px 0 10px;
-        }
-        .post-meta {
-            color: #666;
-            font-size: 0.95em;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        .post-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-        .tag {
-            display: inline-block;
-            background-color: #f0f0f0;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            color: #666;
-        }
-        .tag a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-        .tag a:hover {
-            text-decoration: underline;
-        }
-        .post-featured-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            margin: 20px 0;
-        }
-        article {
-            line-height: 1.8;
-        }
-        p {
-            margin-bottom: 15px;
-        }
-        a {
-            color: #0066cc;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        blockquote {
-            border-left: 3px solid #0066cc;
-            padding-left: 15px;
-            margin: 15px 0;
-            color: #555;
-            font-style: italic;
-        }
-        code {
-            background-color: #f0f0f0;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
-        pre {
-            background-color: #f0f0f0;
-            padding: 15px;
-            border-radius: 5px;
-            overflow-x: auto;
-            margin: 15px 0;
-        }
-        pre code {
-            background: none;
-            padding: 0;
-        }
-        .back-link {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
+        header { background-color: #fff; border-bottom: 1px solid #eee; padding: 15px 0; margin-bottom: 30px; }
+        nav { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; padding: 0 16px; }
+        nav a { text-decoration: none; color: #0066cc; font-weight: 500; }
+        nav a:hover { color: #0052a3; }
+        main { max-width: 720px; margin: 0 auto; padding: 0 20px 40px; }
+        a { color: #0066cc; }
+
+        /* A small nameplate so a reader who lands here from a link knows where they are. */
+        .nameplate { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-top: 3px double #333; border-bottom: 1px solid #ccc; padding: 6px 0 4px; margin-bottom: 22px; }
+        .nameplate a { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.15em; color: #222; text-decoration: none; }
+        .nameplate span { font-size: 0.72em; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+
+        h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.9em; line-height: 1.2; margin-bottom: 6px; }
+        .post-date { font-size: 0.75em; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin-bottom: 14px; }
+        .paper { background: #fff; border: 1px solid #e4e4e4; border-left: 3px solid #333; padding: 10px 14px; font-size: 0.9em; color: #555; margin-bottom: 20px; }
+        article p { margin-bottom: 15px; line-height: 1.75; }
+        article blockquote { border-left: 3px solid #ccc; padding-left: 15px; margin: 15px 0; color: #555; }
+        .post-tags { margin-top: 18px; font-size: 0.82em; color: #888; }
+        .back-link { margin-top: 30px; padding-top: 16px; border-top: 1px solid #eee; font-size: 0.95em; }
+        .disclosure { font-size: 0.82em; color: #888; margin-top: 6px; }
+        @media (max-width: 600px) {
+            nav { gap: 14px 20px; }
+            h1 { font-size: 1.55em; }
         }
     </style>
     {{ partial "analytics.html" . }}
@@ -140,25 +48,25 @@
             {{ end }}
         </nav>
     </header>
-    
+
+    {{ $section := .Site.GetPage "/blog" }}
     <main>
+        <div class="nameplate">
+            <a href="{{ $section.RelPermalink }}">{{ $section.Title }}</a>
+            {{ with $section.Params.tagline }}<span>{{ . }}</span>{{ end }}
+        </div>
+
         <article>
             <h1>{{ .Title }}</h1>
-            <div class="post-meta">{{ .Date.Format "January 2, 2006" }}</div>
-            {{ if .Params.tags }}
-            <div class="post-tags">
-                {{ range .Params.tags }}
-                <span class="tag"><a href="/KD-website/blog/?tag={{ . | urlize }}">{{ . }}</a></span>
-                {{ end }}
-            </div>
-            {{ end }}
-            {{ if .Params.image }}
-            <img src="{{ .Params.image }}" alt="{{ .Title }}" class="post-featured-image">
-            {{ end }}
+            {{ $by := .Params.author | default $section.Params.default_author }}
+            <div class="post-date">{{ .Date.Format "January 2, 2006" }}{{ with $by }} &middot; By {{ if reflect.IsSlice . }}{{ delimit . ", " " and " }}{{ else }}{{ . }}{{ end }}{{ end }}</div>
             {{ .Content }}
+            {{ with .Params.tags }}<div class="post-tags">Filed under: {{ delimit . ", " }}</div>{{ end }}
         </article>
+
         <div class="back-link">
-            <a href="/KD-website/blog/">← Back to all posts</a>
+            <a href="{{ $section.RelPermalink }}">&larr; More from the {{ $section.Title }}</a>
+            {{ with $section.Params.note }}<div class="disclosure">{{ . | markdownify }}</div>{{ end }}
         </div>
     </main>
 </body>

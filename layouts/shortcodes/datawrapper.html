@@ -1,0 +1,10 @@
+{{- /* Embeds a Datawrapper chart. Usage in a post:
+     {{< datawrapper id="ulpqn" version="2" title="Chart title" label="Line chart" height="497" >}}
+     id and version come from the chart's embed code (datawrapper.dwcdn.net/<id>/<version>/).
+     The script lets Datawrapper resize the frame to fit the chart. */ -}}
+{{- $id := .Get "id" -}}
+{{- $v := .Get "version" | default "1" -}}
+<figure class="datawrapper" style="margin: 14px 0;">
+<iframe title="{{ .Get "title" }}" aria-label="{{ .Get "label" | default "Chart" }}" id="datawrapper-chart-{{ $id }}" src="https://datawrapper.dwcdn.net/{{ $id }}/{{ $v }}/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="{{ .Get "height" | default "400" }}" data-external="1"></iframe>
+</figure>
+<script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
